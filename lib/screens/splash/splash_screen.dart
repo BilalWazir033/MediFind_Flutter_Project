@@ -21,10 +21,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
     if (!mounted) return;
 
-    Navigator.pushReplacementNamed(
-      context,
-      AppRoutes.login,
-    );
+    Navigator.pushReplacementNamed(context, AppRoutes.login);
   }
 
   @override
@@ -64,10 +61,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
             const Text(
               'Find Medicines. Find Pharmacies.',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.white70,
-              ),
+              style: TextStyle(fontSize: 14, color: Colors.white70),
             ),
 
             const SizedBox(height: 40),

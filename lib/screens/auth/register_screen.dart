@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../../core/constants/app_colors.dart';
+import '../../core/routes/app_routes.dart';
+import '../../core/services/api_service.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -9,145 +12,190 @@ class RegisterScreen extends StatefulWidget {
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
-  final _nameController = TextEditingController();
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
-
-  String _selectedRole = 'User';
+  final _name = TextEditingController();
+  final _email = TextEditingController();
+  final _phone = TextEditingController();
+  final _password = TextEditingController();
+  final _longitude = TextEditingController(text: '71.5249');
+  final _latitude = TextEditingController(text: '34.0151');
+  bool _busy = false;
 
   @override
   void dispose() {
-    _nameController.dispose();
-    _emailController.dispose();
-    _passwordController.dispose();
+    _name.dispose();
+    _email.dispose();
+    _phone.dispose();
+    _password.dispose();
+    _longitude.dispose();
+    _latitude.dispose();
     super.dispose();
   }
 
+  Future<void> _register() async {
+    final longitude = double.tryParse(_longitude.text.trim());
+    final latitude = double.tryParse(_latitude.text.trim());
+    if (_name.text.trim().isEmpty ||
+        _email.text.trim().isEmpty ||
+        _phone.text.trim().isEmpty ||
+        _password.text.isEmpty ||
+        longitude == null ||
+        latitude == null ||
+        longitude < -180 ||
+        longitude > 180 ||
+        latitude < -90 ||
+        latitude > 90) {
+      _message('Complete each field and enter valid map coordinates.');
+      return;
+    }
+    setState(() => _busy = true);
+    try {
+      await ApiService.instance.register(
+        fullName: _name.text.trim(),
+        email: _email.text.trim(),
+        password: _password.text,
+        phoneNumber: _phone.text.trim(),
+        longitude: longitude,
+        latitude: latitude,
+      );
+      if (!mounted) return;
+      Navigator.pushNamed(context, AppRoutes.verifyOtp);
+    } on ApiException catch (error) {
+      _message(error.message);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _message(String value) => ScaffoldMessenger.of(
+    context,
+  ).showSnackBar(SnackBar(content: Text(value)));
+
+  Widget _field(
+    TextEditingController controller,
+    String label,
+    IconData icon, {
+    TextInputType? keyboardType,
+    bool secret = false,
+  }) => TextField(
+    controller: controller,
+    keyboardType: keyboardType,
+    obscureText: secret,
+    decoration: InputDecoration(labelText: label, prefixIcon: Icon(icon)),
+  );
+
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Create Account'),
-      ),
-      body: SafeArea(
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Create account')),
+    body: SafeArea(
+      child: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                'Join MediFind',
-                style: TextStyle(
-                  fontSize: 27,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.textPrimary,
-                ),
-              ),
-
-              const SizedBox(height: 8),
-
-              const Text(
-                'Create your account to get started.',
-                style: TextStyle(
-                  color: AppColors.textSecondary,
-                ),
-              ),
-
-              const SizedBox(height: 30),
-
-              const Text('Full Name'),
-
-              const SizedBox(height: 8),
-
-              TextField(
-                controller: _nameController,
-                decoration: const InputDecoration(
-                  hintText: 'Enter your full name',
-                  prefixIcon: Icon(Icons.person_outline),
-                ),
-              ),
-
-              const SizedBox(height: 20),
-
-              const Text('Email Address'),
-
-              const SizedBox(height: 8),
-
-              TextField(
-                controller: _emailController,
-                keyboardType: TextInputType.emailAddress,
-                decoration: const InputDecoration(
-                  hintText: 'Enter your email',
-                  prefixIcon: Icon(Icons.email_outlined),
-                ),
-              ),
-
-              const SizedBox(height: 20),
-
-              const Text('Password'),
-
-              const SizedBox(height: 8),
-
-              TextField(
-                controller: _passwordController,
-                obscureText: true,
-                decoration: const InputDecoration(
-                  hintText: 'Create a password',
-                  prefixIcon: Icon(Icons.lock_outline),
-                ),
-              ),
-
-              const SizedBox(height: 20),
-
-              const Text('Account Type'),
-
-              const SizedBox(height: 8),
-
-              DropdownButtonFormField<String>(
-                initialValue: _selectedRole,
-                decoration: const InputDecoration(
-                  prefixIcon: Icon(Icons.manage_accounts_outlined),
-                ),
-                items: const [
-                  DropdownMenuItem(
-                    value: 'User',
-                    child: Text('User'),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 520),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text(
+                  'Join MediFind',
+                  style: TextStyle(
+                    fontSize: 27,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.textPrimary,
                   ),
-                  DropdownMenuItem(
-                    value: 'Pharmacy',
-                    child: Text('Pharmacy'),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Create a user account to request nearby medicine availability.',
+                  style: TextStyle(color: AppColors.textSecondary),
+                ),
+                const SizedBox(height: 24),
+                _field(_name, 'Full name', Icons.person_outline),
+                const SizedBox(height: 14),
+                _field(
+                  _email,
+                  'Email address',
+                  Icons.email_outlined,
+                  keyboardType: TextInputType.emailAddress,
+                ),
+                const SizedBox(height: 14),
+                _field(
+                  _phone,
+                  'Phone number',
+                  Icons.phone_outlined,
+                  keyboardType: TextInputType.phone,
+                ),
+                const SizedBox(height: 14),
+                _field(_password, 'Password', Icons.lock_outline, secret: true),
+                const SizedBox(height: 6),
+                const Text(
+                  'Use at least 8 characters with uppercase, lowercase, a number, and a symbol.',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: AppColors.textSecondary,
                   ),
-                ],
-                onChanged: (value) {
-                  if (value != null) {
-                    setState(() {
-                      _selectedRole = value;
-                    });
-                  }
-                },
-              ),
-
-              const SizedBox(height: 30),
-
-              ElevatedButton(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        'Registration API will be integrated after backend inspection.',
+                ),
+                const SizedBox(height: 18),
+                const Text(
+                  'Search area',
+                  style: TextStyle(fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 6),
+                const Text(
+                  'Coordinates use [longitude, latitude]. Peshawar is prefilled; edit these to your area.',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _field(
+                        _longitude,
+                        'Longitude',
+                        Icons.explore_outlined,
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                          signed: true,
+                        ),
                       ),
                     ),
-                  );
-                },
-                child: const Text(
-                  'Create Account',
-                  style: TextStyle(fontSize: 16),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: _field(
+                        _latitude,
+                        'Latitude',
+                        Icons.location_on_outlined,
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                          signed: true,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-            ],
+                const SizedBox(height: 22),
+                FilledButton(
+                  onPressed: _busy ? null : _register,
+                  child: _busy
+                      ? const SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Text('Create account'),
+                ),
+                const SizedBox(height: 12),
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Back to sign in'),
+                ),
+              ],
+            ),
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
 }

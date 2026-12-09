@@ -8,6 +8,8 @@ import 'screens/auth/login_screen.dart';
 import 'screens/auth/register_screen.dart';
 import 'screens/home/home_screen.dart';
 import 'screens/medicines/medicine_search_screen.dart';
+import 'screens/auth/otp_verification_screen.dart';
+import 'screens/pharmacy/pharmacy_dashboard_screen.dart';
 
 class MediFindApp extends StatelessWidget {
   const MediFindApp({super.key});
@@ -29,6 +31,9 @@ class MediFindApp extends StatelessWidget {
         AppRoutes.register: (context) => const RegisterScreen(),
         AppRoutes.userDashboard: (context) => const HomeScreen(),
         AppRoutes.medicineSearch: (context) => const MedicineSearchScreen(),
+        AppRoutes.verifyOtp: (context) => const OtpVerificationScreen(),
+        AppRoutes.pharmacyDashboard: (context) =>
+            const PharmacyDashboardScreen(),
       },
     );
   }

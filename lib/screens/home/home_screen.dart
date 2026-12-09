@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/routes/app_routes.dart';
+import '../../core/services/api_service.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -19,9 +20,18 @@ class HomeScreen extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            tooltip: 'Notifications',
-            onPressed: () {},
-            icon: const Icon(Icons.notifications_none_rounded),
+            tooltip: 'Sign out',
+            onPressed: () async {
+              await ApiService.instance.logout();
+              if (context.mounted) {
+                Navigator.pushNamedAndRemoveUntil(
+                  context,
+                  AppRoutes.login,
+                  (_) => false,
+                );
+              }
+            },
+            icon: const Icon(Icons.logout_rounded),
           ),
           const SizedBox(width: 8),
         ],
@@ -30,8 +40,8 @@ class HomeScreen extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
           children: [
-            const Text(
-              'Good morning,',
+            Text(
+              'Welcome, ${ApiService.instance.currentUser?['FullName'] ?? 'MediFind user'}',
               style: TextStyle(color: AppColors.textSecondary),
             ),
             const SizedBox(height: 4),
@@ -168,7 +178,7 @@ class HomeScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Text(
-                  'Popular near you',
+                  'Popular searches',
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 TextButton(
@@ -181,14 +191,14 @@ class HomeScreen extends StatelessWidget {
             const _PopularMedicineCard(
               name: 'Paracetamol 500mg',
               description: 'Pain relief · Pack of 20',
-              pharmacies: '8 pharmacies nearby',
+              pharmacies: 'Tap to check nearby availability',
               icon: Icons.medication_rounded,
             ),
             const SizedBox(height: 10),
             const _PopularMedicineCard(
               name: 'Vitamin C 1000mg',
               description: 'Supplement · Pack of 30',
-              pharmacies: '5 pharmacies nearby',
+              pharmacies: 'Tap to check nearby availability',
               icon: Icons.health_and_safety_outlined,
             ),
           ],
@@ -207,8 +217,8 @@ class HomeScreen extends StatelessWidget {
             label: 'Search',
           ),
           NavigationDestination(
-            icon: Icon(Icons.receipt_long_outlined),
-            label: 'Orders',
+            icon: Icon(Icons.storefront_outlined),
+            label: 'Pharmacy',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),
@@ -216,14 +226,42 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
         onDestinationSelected: (index) {
-          if (index == 1)
+          if (index == 1) {
             Navigator.pushNamed(context, AppRoutes.medicineSearch);
-          if (index > 1)
+          }
+          if (index == 2 &&
+              ApiService.instance.currentUser?['Role']
+                      ?.toString()
+                      .toLowerCase() ==
+                  'pharmacy') {
+            Navigator.pushNamed(context, AppRoutes.pharmacyDashboard);
+          } else if (index == 2) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
-                content: Text('This section is planned for Week 13.'),
+                content: Text(
+                  'The pharmacy request dashboard is for pharmacy accounts.',
+                ),
               ),
             );
+          } else if (index == 3) {
+            final user =
+                ApiService.instance.currentUser ?? const <String, dynamic>{};
+            showDialog<void>(
+              context: context,
+              builder: (dialogContext) => AlertDialog(
+                title: const Text('Your account'),
+                content: Text(
+                  '${user['FullName'] ?? 'MediFind user'}\n${user['Email'] ?? ''}\nRole: ${user['Role'] ?? 'User'}',
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(dialogContext),
+                    child: const Text('Close'),
+                  ),
+                ],
+              ),
+            );
+          }
         },
       ),
     );

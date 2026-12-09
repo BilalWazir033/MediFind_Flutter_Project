@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/services/api_service.dart';
 
 class MedicineSearchScreen extends StatefulWidget {
   const MedicineSearchScreen({super.key});
@@ -10,261 +11,284 @@ class MedicineSearchScreen extends StatefulWidget {
 }
 
 class _MedicineSearchScreenState extends State<MedicineSearchScreen> {
-  final _searchController = TextEditingController();
-  String _query = '';
-
-  static const _medicines = [
-    _Medicine(
-      name: 'Paracetamol 500mg',
-      category: 'Pain relief · Pack of 20',
-      price: 'Rs. 120',
-      pharmacy: 'City Care Pharmacy',
-      distance: '0.8 km',
-      available: true,
-    ),
-    _Medicine(
-      name: 'Vitamin C 1000mg',
-      category: 'Supplement · Pack of 30',
-      price: 'Rs. 450',
-      pharmacy: 'Health Plus Pharmacy',
-      distance: '1.2 km',
-      available: true,
-    ),
-    _Medicine(
-      name: 'Cetirizine 10mg',
-      category: 'Allergy relief · Pack of 10',
-      price: 'Rs. 90',
-      pharmacy: 'Green Cross Pharmacy',
-      distance: '1.6 km',
-      available: true,
-    ),
-    _Medicine(
-      name: 'Antiseptic Cream 30g',
-      category: 'First aid · Tube',
-      price: 'Rs. 220',
-      pharmacy: 'City Care Pharmacy',
-      distance: '0.8 km',
-      available: false,
-    ),
-  ];
+  final _medicine = TextEditingController();
+  final _longitude = TextEditingController(text: '71.5249');
+  final _latitude = TextEditingController(text: '34.0151');
+  List<Map<String, dynamic>> _pharmacies = [];
+  bool _busy = false;
+  bool _searched = false;
 
   @override
   void dispose() {
-    _searchController.dispose();
+    _medicine.dispose();
+    _longitude.dispose();
+    _latitude.dispose();
     super.dispose();
   }
 
+  Future<void> _search() async {
+    final query = _medicine.text.trim();
+    final longitude = double.tryParse(_longitude.text.trim());
+    final latitude = double.tryParse(_latitude.text.trim());
+    if (query.isEmpty) {
+      _message('Enter a medicine name to request availability.');
+      return;
+    }
+    if (longitude == null ||
+        latitude == null ||
+        longitude < -180 ||
+        longitude > 180 ||
+        latitude < -90 ||
+        latitude > 90) {
+      _message('Enter valid longitude and latitude coordinates.');
+      return;
+    }
+
+    setState(() {
+      _busy = true;
+      _searched = false;
+    });
+    try {
+      final results = await ApiService.instance.createMedicineRequest(
+        medicine: query,
+        longitude: longitude,
+        latitude: latitude,
+      );
+      if (!mounted) return;
+      setState(() {
+        _pharmacies = results;
+        _searched = true;
+      });
+      _message(
+        results.isEmpty
+            ? 'Request submitted. No approved online pharmacies were found nearby.'
+            : 'Request submitted. ${results.length} nearby pharmacy result(s).',
+      );
+    } on ApiException catch (error) {
+      _message(error.message);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _message(String value) => ScaffoldMessenger.of(
+    context,
+  ).showSnackBar(SnackBar(content: Text(value)));
+
   @override
-  Widget build(BuildContext context) {
-    final items = _medicines
-        .where(
-          (medicine) =>
-              medicine.name.toLowerCase().contains(_query.toLowerCase()),
-        )
-        .toList();
-    return Scaffold(
-      appBar: AppBar(title: const Text('Find medicines')),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-              child: TextField(
-                controller: _searchController,
-                onChanged: (value) => setState(() => _query = value),
-                decoration: InputDecoration(
-                  hintText: 'Search medicine name',
-                  prefixIcon: const Icon(Icons.search),
-                  suffixIcon: _query.isEmpty
-                      ? null
-                      : IconButton(
-                          icon: const Icon(Icons.close),
-                          onPressed: () {
-                            _searchController.clear();
-                            setState(() => _query = '');
-                          },
-                        ),
-                  filled: true,
-                  fillColor: AppColors.white,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: const BorderSide(color: AppColors.border),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: const BorderSide(color: AppColors.border),
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Find medicines')),
+    body: SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: AppColors.primary,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Medicine availability',
+                  style: TextStyle(color: Colors.white70),
+                ),
+                SizedBox(height: 7),
+                Text(
+                  'Search near you',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
-              ),
+                SizedBox(height: 6),
+                Text(
+                  'Send a request to nearby approved pharmacies.',
+                  style: TextStyle(color: Colors.white),
+                ),
+              ],
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-              child: Row(
-                children: [
-                  const Icon(
-                    Icons.location_on_outlined,
-                    size: 18,
-                    color: AppColors.primary,
-                  ),
-                  const SizedBox(width: 5),
-                  const Expanded(
-                    child: Text(
-                      'Showing pharmacies near Peshawar',
-                      style: TextStyle(color: AppColors.textSecondary),
-                    ),
-                  ),
-                  Text(
-                    '${items.length} results',
-                    style: const TextStyle(fontWeight: FontWeight.w600),
-                  ),
-                ],
-              ),
+          ),
+          const SizedBox(height: 20),
+          TextField(
+            controller: _medicine,
+            textInputAction: TextInputAction.next,
+            decoration: const InputDecoration(
+              labelText: 'Medicine or tablet name',
+              hintText: 'e.g. Paracetamol 500mg',
+              prefixIcon: Icon(Icons.medication_outlined),
             ),
-            Expanded(
-              child: items.isEmpty
-                  ? const Center(
-                      child: Text('No sample medicines match your search.'),
-                    )
-                  : ListView.separated(
-                      padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
-                      itemCount: items.length,
-                      separatorBuilder: (_, _) => const SizedBox(height: 12),
-                      itemBuilder: (context, index) =>
-                          _MedicineCard(medicine: items[index]),
-                    ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Medicine {
-  const _Medicine({
-    required this.name,
-    required this.category,
-    required this.price,
-    required this.pharmacy,
-    required this.distance,
-    required this.available,
-  });
-  final String name, category, price, pharmacy, distance;
-  final bool available;
-}
-
-class _MedicineCard extends StatelessWidget {
-  const _MedicineCard({required this.medicine});
-  final _Medicine medicine;
-
-  @override
-  Widget build(BuildContext context) => Card(
-    margin: EdgeInsets.zero,
-    elevation: 0,
-    color: AppColors.white,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(16),
-      side: const BorderSide(color: AppColors.border),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+          ),
+          const SizedBox(height: 16),
+          const Text(
+            'Search coordinates',
+            style: TextStyle(fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 4),
+          const Text(
+            'Format: longitude, latitude. Peshawar is prefilled; change it for your area.',
+            style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+          ),
+          const SizedBox(height: 10),
           Row(
             children: [
-              CircleAvatar(
-                backgroundColor: AppColors.background,
-                child: const Icon(
-                  Icons.medication_outlined,
-                  color: AppColors.primary,
+              Expanded(
+                child: TextField(
+                  controller: _longitude,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                    signed: true,
+                  ),
+                  decoration: const InputDecoration(
+                    labelText: 'Longitude',
+                    prefixIcon: Icon(Icons.explore_outlined),
+                  ),
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      medicine.name,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      medicine.category,
-                      style: const TextStyle(color: AppColors.textSecondary),
-                    ),
-                  ],
-                ),
-              ),
-              Text(
-                medicine.price,
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.primaryDark,
-                ),
-              ),
-            ],
-          ),
-          const Divider(height: 24),
-          Row(
-            children: [
-              const Icon(
-                Icons.storefront_outlined,
-                size: 18,
-                color: AppColors.textSecondary,
-              ),
-              const SizedBox(width: 7),
-              Expanded(
-                child: Text(
-                  medicine.pharmacy,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
-                ),
-              ),
-              Text(
-                medicine.distance,
-                style: const TextStyle(color: AppColors.textSecondary),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Icon(
-                medicine.available ? Icons.check_circle : Icons.info_outline,
-                size: 17,
-                color: medicine.available
-                    ? AppColors.success
-                    : AppColors.textSecondary,
-              ),
-              const SizedBox(width: 6),
-              Text(
-                medicine.available ? 'In stock' : 'Currently unavailable',
-                style: TextStyle(
-                  color: medicine.available
-                      ? AppColors.success
-                      : AppColors.textSecondary,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const Spacer(),
-              TextButton(
-                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text(
-                      'Pharmacy contact details are planned for Week 13.',
-                    ),
+                child: TextField(
+                  controller: _latitude,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                    signed: true,
+                  ),
+                  decoration: const InputDecoration(
+                    labelText: 'Latitude',
+                    prefixIcon: Icon(Icons.location_on_outlined),
                   ),
                 ),
-                child: const Text('Details'),
               ),
             ],
+          ),
+          const SizedBox(height: 18),
+          FilledButton.icon(
+            onPressed: _busy ? null : _search,
+            icon: _busy
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.white,
+                    ),
+                  )
+                : const Icon(Icons.search),
+            label: Text(_busy ? 'Searching…' : 'Request availability'),
+          ),
+          const SizedBox(height: 24),
+          if (_searched) ...[
+            Text(
+              'Nearby pharmacies (${_pharmacies.length})',
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 10),
+            if (_pharmacies.isEmpty)
+              const _EmptyResults()
+            else
+              ..._pharmacies.map(
+                (pharmacy) => Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: _PharmacyCard(pharmacy: pharmacy),
+                ),
+              ),
+          ],
+          const SizedBox(height: 14),
+          const Text(
+            'Popular searches',
+            style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final name in [
+                'Paracetamol',
+                'Ibuprofen',
+                'Amoxicillin',
+                'Cetirizine',
+                'Aspirin',
+                'Metformin',
+              ])
+                ActionChip(
+                  label: Text(name),
+                  onPressed: () => setState(() => _medicine.text = name),
+                ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          const Text(
+            'Availability is provided by participating pharmacies. Confirm the medicine, strength, and price directly before visiting.',
+            style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
           ),
         ],
       ),
     ),
   );
+}
+
+class _EmptyResults extends StatelessWidget {
+  const _EmptyResults();
+
+  @override
+  Widget build(BuildContext context) => Card(
+    color: AppColors.white,
+    child: const Padding(
+      padding: EdgeInsets.all(20),
+      child: Row(
+        children: [
+          Icon(
+            Icons.store_mall_directory_outlined,
+            color: AppColors.textSecondary,
+          ),
+          SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              'No approved online pharmacies were found within 10 km. Your request was still recorded.',
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class _PharmacyCard extends StatelessWidget {
+  const _PharmacyCard({required this.pharmacy});
+  final Map<String, dynamic> pharmacy;
+
+  @override
+  Widget build(BuildContext context) {
+    final name = pharmacy['name']?.toString() ?? 'Pharmacy';
+    final coordinates = pharmacy['location'] is Map
+        ? (pharmacy['location'] as Map)['coordinates']
+        : null;
+    final coordinateText = coordinates is List && coordinates.length >= 2
+        ? 'Coordinates: ${coordinates[1]}, ${coordinates[0]}'
+        : 'Nearby pharmacy';
+    return Card(
+      color: AppColors.white,
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: const BorderSide(color: AppColors.border),
+      ),
+      child: ListTile(
+        leading: const CircleAvatar(
+          backgroundColor: AppColors.background,
+          child: Icon(Icons.local_pharmacy_outlined, color: AppColors.primary),
+        ),
+        title: Text(name, style: const TextStyle(fontWeight: FontWeight.w700)),
+        subtitle: Text(
+          '${pharmacy['phone'] ?? 'Contact pharmacy for details'}\n$coordinateText',
+        ),
+        isThreeLine: true,
+        trailing: const Chip(label: Text('Online')),
+      ),
+    );
+  }
 }
