@@ -1,0 +1,300 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/constants/app_colors.dart';
+import '../../core/routes/app_routes.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Row(
+          children: [
+            Icon(Icons.local_pharmacy_rounded, color: AppColors.primary),
+            SizedBox(width: 8),
+            Text('MediFind', style: TextStyle(fontWeight: FontWeight.bold)),
+          ],
+        ),
+        actions: [
+          IconButton(
+            tooltip: 'Notifications',
+            onPressed: () {},
+            icon: const Icon(Icons.notifications_none_rounded),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+          children: [
+            const Text(
+              'Good morning,',
+              style: TextStyle(color: AppColors.textSecondary),
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              'Find your medicine',
+              style: TextStyle(
+                fontSize: 26,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 18),
+            InkWell(
+              borderRadius: BorderRadius.circular(14),
+              onTap: () =>
+                  Navigator.pushNamed(context, AppRoutes.medicineSearch),
+              child: IgnorePointer(
+                child: TextField(
+                  decoration: InputDecoration(
+                    hintText: 'Search medicines or health products',
+                    prefixIcon: const Icon(Icons.search),
+                    suffixIcon: const Icon(Icons.tune_rounded),
+                    filled: true,
+                    fillColor: AppColors.white,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: const BorderSide(color: AppColors.border),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: const BorderSide(color: AppColors.border),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: AppColors.primary,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: const Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Nearby pharmacy',
+                          style: TextStyle(color: Colors.white70),
+                        ),
+                        SizedBox(height: 7),
+                        Text(
+                          'Find what you need,\nclose to home.',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 19,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(height: 12),
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.location_on_outlined,
+                              color: Colors.white,
+                              size: 18,
+                            ),
+                            SizedBox(width: 4),
+                            Text(
+                              'Peshawar, Pakistan',
+                              style: TextStyle(color: Colors.white),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(
+                    Icons.local_pharmacy_rounded,
+                    color: Colors.white,
+                    size: 58,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 26),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  'Browse categories',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+                TextButton(
+                  onPressed: () =>
+                      Navigator.pushNamed(context, AppRoutes.medicineSearch),
+                  child: const Text('See all'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            const Row(
+              children: [
+                Expanded(
+                  child: _CategoryTile(
+                    icon: Icons.medication_outlined,
+                    label: 'Medicines',
+                    tint: Color(0xFFE8F5EE),
+                  ),
+                ),
+                SizedBox(width: 12),
+                Expanded(
+                  child: _CategoryTile(
+                    icon: Icons.healing_outlined,
+                    label: 'First aid',
+                    tint: Color(0xFFFFF1E8),
+                  ),
+                ),
+                SizedBox(width: 12),
+                Expanded(
+                  child: _CategoryTile(
+                    icon: Icons.favorite_border_rounded,
+                    label: 'Wellness',
+                    tint: Color(0xFFEAF0FF),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  'Popular near you',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+                TextButton(
+                  onPressed: () =>
+                      Navigator.pushNamed(context, AppRoutes.medicineSearch),
+                  child: const Text('View all'),
+                ),
+              ],
+            ),
+            const _PopularMedicineCard(
+              name: 'Paracetamol 500mg',
+              description: 'Pain relief · Pack of 20',
+              pharmacies: '8 pharmacies nearby',
+              icon: Icons.medication_rounded,
+            ),
+            const SizedBox(height: 10),
+            const _PopularMedicineCard(
+              name: 'Vitamin C 1000mg',
+              description: 'Supplement · Pack of 30',
+              pharmacies: '5 pharmacies nearby',
+              icon: Icons.health_and_safety_outlined,
+            ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: 0,
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home_rounded),
+            label: 'Home',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.search_rounded),
+            label: 'Search',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.receipt_long_outlined),
+            label: 'Orders',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            label: 'Profile',
+          ),
+        ],
+        onDestinationSelected: (index) {
+          if (index == 1)
+            Navigator.pushNamed(context, AppRoutes.medicineSearch);
+          if (index > 1)
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('This section is planned for Week 13.'),
+              ),
+            );
+        },
+      ),
+    );
+  }
+}
+
+class _CategoryTile extends StatelessWidget {
+  const _CategoryTile({
+    required this.icon,
+    required this.label,
+    required this.tint,
+  });
+  final IconData icon;
+  final String label;
+  final Color tint;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 6),
+    decoration: BoxDecoration(
+      color: AppColors.white,
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: AppColors.border),
+    ),
+    child: Column(
+      children: [
+        CircleAvatar(
+          backgroundColor: tint,
+          child: Icon(icon, color: AppColors.primary),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          label,
+          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+        ),
+      ],
+    ),
+  );
+}
+
+class _PopularMedicineCard extends StatelessWidget {
+  const _PopularMedicineCard({
+    required this.name,
+    required this.description,
+    required this.pharmacies,
+    required this.icon,
+  });
+  final String name, description, pharmacies;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    elevation: 0,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(16),
+      side: const BorderSide(color: AppColors.border),
+    ),
+    child: ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+      leading: CircleAvatar(
+        backgroundColor: AppColors.background,
+        child: Icon(icon, color: AppColors.primary),
+      ),
+      title: Text(name, style: const TextStyle(fontWeight: FontWeight.w600)),
+      subtitle: Text(
+        '$description\n$pharmacies',
+        style: const TextStyle(height: 1.5),
+      ),
+      isThreeLine: true,
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => Navigator.pushNamed(context, AppRoutes.medicineSearch),
+    ),
+  );
+}
