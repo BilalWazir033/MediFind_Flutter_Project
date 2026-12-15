@@ -104,11 +104,11 @@ class ApiService {
     required double latitude,
   }) async {
     if (!useApi) {
-      final medicine = _sampleMedicine(medicine);
+      final normalizedMedicine = _sampleMedicine(medicine);
       _demoRequests.insert(0, {
         '_id': 'demo-${DateTime.now().microsecondsSinceEpoch}',
-        'medicineName': medicine,
-        'originalText': medicine,
+        'medicineName': normalizedMedicine,
+        'originalText': normalizedMedicine,
         'userId': {'FullName': currentUser?['FullName'] ?? 'MediFind user'},
         'status': 'pending',
       });
