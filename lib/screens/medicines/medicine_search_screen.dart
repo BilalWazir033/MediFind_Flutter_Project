@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/services/api_service.dart';
+import '../chat/chat_screen.dart';
 
 class MedicineSearchScreen extends StatefulWidget {
   const MedicineSearchScreen({super.key});
@@ -192,7 +193,10 @@ class _MedicineSearchScreenState extends State<MedicineSearchScreen> {
               ..._pharmacies.map(
                 (pharmacy) => Padding(
                   padding: const EdgeInsets.only(bottom: 10),
-                  child: _PharmacyCard(pharmacy: pharmacy),
+                  child: _PharmacyCard(
+                    pharmacy: pharmacy,
+                    medicine: _medicine.text.trim(),
+                  ),
                 ),
               ),
           ],
@@ -258,8 +262,9 @@ class _EmptyResults extends StatelessWidget {
 }
 
 class _PharmacyCard extends StatelessWidget {
-  const _PharmacyCard({required this.pharmacy});
+  const _PharmacyCard({required this.pharmacy, required this.medicine});
   final Map<String, dynamic> pharmacy;
+  final String medicine;
 
   @override
   Widget build(BuildContext context) {
@@ -287,8 +292,30 @@ class _PharmacyCard extends StatelessWidget {
           '${pharmacy['phone'] ?? 'Contact pharmacy for details'}\n$coordinateText',
         ),
         isThreeLine: true,
-        trailing: const Chip(label: Text('Online')),
+        trailing: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Chip(label: Text('Online')),
+            TextButton.icon(
+              onPressed: () {
+                final id = ApiService.instance.startDemoConversation(
+                  pharmacyName: name,
+                  medicine: medicine,
+                );
+                Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => ChatScreen(conversationId: id),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.chat_bubble_outline, size: 16),
+              label: const Text('Chat'),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
+

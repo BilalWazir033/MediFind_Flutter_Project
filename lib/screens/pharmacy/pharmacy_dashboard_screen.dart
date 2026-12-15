@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/services/api_service.dart';
+import '../chat/chat_inbox_screen.dart';
 
 class PharmacyDashboardScreen extends StatefulWidget {
   const PharmacyDashboardScreen({super.key});
@@ -76,6 +77,14 @@ class _PharmacyDashboardScreenState extends State<PharmacyDashboardScreen> {
     appBar: AppBar(
       title: const Text('Pharmacy requests'),
       actions: [
+        IconButton(
+          tooltip: 'Open medicine chats',
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute<void>(builder: (_) => const ChatInboxScreen()),
+          ),
+          icon: const Icon(Icons.forum_outlined),
+        ),
         IconButton(
           tooltip: 'Refresh requests',
           onPressed: _loading ? null : _loadRequests,
@@ -254,3 +263,4 @@ class _ErrorView extends StatelessWidget {
     ),
   );
 }
+

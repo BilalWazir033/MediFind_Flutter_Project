@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/routes/app_routes.dart';
 import '../../core/services/api_service.dart';
 
 class OtpVerificationScreen extends StatefulWidget {
@@ -29,6 +30,13 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
     try {
       await ApiService.instance.verifyOtp(value);
       if (!mounted) return;
+      if (!ApiService.useApi && ApiService.instance.currentUser != null) {
+        final route = AppRoutes.dashboardForRole(
+          ApiService.instance.currentUser?['Role']?.toString(),
+        );
+        Navigator.pushNamedAndRemoveUntil(context, route, (_) => false);
+        return;
+      }
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Email verified. Sign in to continue.')),
       );
@@ -64,7 +72,9 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
               ),
               const SizedBox(height: 8),
               const Text(
-                'We sent a six-digit OTP to the email you used to register.',
+                ApiService.useApi
+                    ? 'We sent a six-digit OTP to the email you used to register.'
+                    : 'Demo mode code: 123456. Verification opens the dashboard for the role you selected.',
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 24),
@@ -101,3 +111,4 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
     ),
   );
 }
+
