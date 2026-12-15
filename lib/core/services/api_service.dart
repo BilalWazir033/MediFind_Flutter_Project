@@ -16,9 +16,30 @@ class ApiService {
     defaultValue: 'http://10.0.2.2:3000',
   );
 
+  /// Week 13 runs with sample data. Enable the API explicitly for Week 14 with
+  /// --dart-define=MEDIFIND_USE_API=true.
+  static const bool useApi =
+      bool.fromEnvironment('MEDIFIND_USE_API', defaultValue: false);
+
   final http.Client _client = http.Client();
   final Map<String, String> _cookies = {};
   Map<String, dynamic>? currentUser;
+  final List<Map<String, dynamic>> _demoRequests = [
+    {
+      '_id': 'demo-1',
+      'medicineName': 'Paracetamol 500mg',
+      'originalText': 'Paracetamol',
+      'userId': {'FullName': 'Ayesha Khan'},
+      'status': 'pending',
+    },
+    {
+      '_id': 'demo-2',
+      'medicineName': 'Cetirizine 10mg',
+      'originalText': 'Cetirizine',
+      'userId': {'FullName': 'Hamza Ali'},
+      'status': 'pending',
+    },
+  ];
 
   bool get isSignedIn => currentUser != null;
 
@@ -26,6 +47,16 @@ class ApiService {
     required String email,
     required String password,
   }) async {
+    if (!useApi) {
+      await Future<void>.delayed(const Duration(milliseconds: 250));
+      final pharmacy = email.toLowerCase().contains('pharmacy');
+      currentUser = {
+        'FullName': pharmacy ? 'Demo Pharmacy' : _displayName(email),
+        'Email': email,
+        'Role': pharmacy ? 'Pharmacy' : 'User',
+      };
+      return currentUser!;
+    }
     final response = await _send(
       'POST',
       '/login',
@@ -47,6 +78,7 @@ class ApiService {
     required double longitude,
     required double latitude,
   }) async {
+    if (!useApi) return;
     await _send(
       'POST',
       '/signup',
@@ -62,6 +94,7 @@ class ApiService {
   }
 
   Future<void> verifyOtp(String otp) async {
+    if (!useApi) return;
     await _send('POST', '/Verifyemail', body: {'otp': otp});
   }
 
@@ -70,6 +103,28 @@ class ApiService {
     required double longitude,
     required double latitude,
   }) async {
+    if (!useApi) {
+      final medicine = _sampleMedicine(medicine);
+      _demoRequests.insert(0, {
+        '_id': 'demo-${DateTime.now().microsecondsSinceEpoch}',
+        'medicineName': medicine,
+        'originalText': medicine,
+        'userId': {'FullName': currentUser?['FullName'] ?? 'MediFind user'},
+        'status': 'pending',
+      });
+      return [
+        {
+          'name': 'City Care Pharmacy',
+          'phone': '+92 300 1234567',
+          'location': {'coordinates': [longitude, latitude]},
+        },
+        {
+          'name': 'Shifa Medical Store',
+          'phone': '+92 333 7654321',
+          'location': {'coordinates': [longitude + 0.002, latitude + 0.001]},
+        },
+      ];
+    }
     final response = await _send(
       'POST',
       '/userRequest/create',
@@ -82,6 +137,12 @@ class ApiService {
   }
 
   Future<List<Map<String, dynamic>>> getPharmacyRequests() async {
+    if (!useApi) {
+      return _demoRequests
+          .where((request) => request['status'] == 'pending')
+          .map((request) => Map<String, dynamic>.from(request))
+          .toList();
+    }
     final response = await _send('GET', '/CheckAvalibility');
     return _asList(response['data']);
   }
@@ -90,10 +151,20 @@ class ApiService {
     if (status != 'completed' && status != 'rejected') {
       throw const ApiException('Choose a supported request status.');
     }
+    if (!useApi) {
+      final request = _demoRequests.where((item) => item['_id'] == id);
+      if (request.isNotEmpty) request.first['status'] = status;
+      return;
+    }
     await _send('POST', '/ChangeStatus/$id/$status');
   }
 
   Future<void> logout() async {
+    if (!useApi) {
+      currentUser = null;
+      _cookies.clear();
+      return;
+    }
     try {
       await _send('POST', '/logout');
     } catch (_) {
@@ -102,6 +173,27 @@ class ApiService {
       currentUser = null;
       _cookies.clear();
     }
+  }
+
+  static String _displayName(String email) {
+    final localPart = email.split('@').first;
+    final words = localPart
+        .replaceAll(RegExp(r'[^a-zA-Z0-9]+'), ' ')
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((word) => word.isNotEmpty);
+    final name = words
+        .map((word) => '${word[0].toUpperCase()}${word.substring(1)}')
+        .join(' ');
+    return name.isEmpty ? 'MediFind User' : name;
+  }
+
+  static String _sampleMedicine(String query) {
+    final normalized = query.trim().toLowerCase();
+    if (normalized.contains('para')) return 'Paracetamol 500mg';
+    if (normalized.contains('ceti')) return 'Cetirizine 10mg';
+    if (normalized.contains('ibu')) return 'Ibuprofen 200mg';
+    return query.trim();
   }
 
   Future<Map<String, dynamic>> _send(
@@ -197,3 +289,4 @@ class ApiException implements Exception {
   @override
   String toString() => message;
 }
+
