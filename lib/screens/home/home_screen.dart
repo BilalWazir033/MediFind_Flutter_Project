@@ -217,10 +217,6 @@ class HomeScreen extends StatelessWidget {
             label: 'Search',
           ),
           NavigationDestination(
-            icon: Icon(Icons.storefront_outlined),
-            label: 'Pharmacy',
-          ),
-          NavigationDestination(
             icon: Icon(Icons.person_outline),
             label: 'Profile',
           ),
@@ -229,21 +225,7 @@ class HomeScreen extends StatelessWidget {
           if (index == 1) {
             Navigator.pushNamed(context, AppRoutes.medicineSearch);
           }
-          if (index == 2 &&
-              ApiService.instance.currentUser?['Role']
-                      ?.toString()
-                      .toLowerCase() ==
-                  'pharmacy') {
-            Navigator.pushNamed(context, AppRoutes.pharmacyDashboard);
-          } else if (index == 2) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text(
-                  'The pharmacy request dashboard is for pharmacy accounts.',
-                ),
-              ),
-            );
-          } else if (index == 3) {
+          if (index == 2) {
             final user =
                 ApiService.instance.currentUser ?? const <String, dynamic>{};
             showDialog<void>(
@@ -336,3 +318,4 @@ class _PopularMedicineCard extends StatelessWidget {
     ),
   );
 }
+
