@@ -152,7 +152,9 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  'API server: ${ApiService.baseUrl}',
+                  ApiService.useApi
+                      ? 'Connected mode · ${ApiService.baseUrl}'
+                      : 'Demo mode · any non-empty email and password work. Use pharmacy@medifind.demo for the pharmacy dashboard.',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: AppColors.textSecondary,
@@ -166,3 +168,4 @@ class _LoginScreenState extends State<LoginScreen> {
     ),
   );
 }
+
