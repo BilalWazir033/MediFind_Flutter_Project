@@ -265,8 +265,31 @@ class HomeScreen extends StatelessWidget {
               context: context,
               builder: (dialogContext) => AlertDialog(
                 title: const Text('Your account'),
-                content: Text(
-                  '${user['FullName'] ?? 'MediFind user'}\n${user['Email'] ?? ''}\nAccount type: ${UserRoles.label(user['Role']?.toString())}',
+                content: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${user['FullName'] ?? 'MediFind user'}\n${user['Email'] ?? ''}',
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      'Your role: ${UserRoles.label(user['Role']?.toString())}',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 8),
+                    const Text('MediFind account types'),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      children: UserRoles.choices
+                          .map(
+                            (role) => Chip(label: Text(UserRoles.label(role))),
+                          )
+                          .toList(),
+                    ),
+                  ],
                 ),
                 actions: [
                   TextButton(
