@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "717883691278",
+    "project_id": "medifind-96228",
+    "storage_bucket": "medifind-96228.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:717883691278:android:ecb7655813b3c9ee82875f",
+        "android_client_info": {
+          "package_name": "com.example.medifind"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDCqJgHKxieTkkZ-UiNdX3lPD4RGi2u1t4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

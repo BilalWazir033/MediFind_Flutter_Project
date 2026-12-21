@@ -37,7 +37,9 @@ migrate_working_dir/
 .env
 .env.*
 !.env.example
-google-services.json
+# Firebase client configuration is public app metadata; keep the Android
+# Google Services file available to reproducible builds.
+!android/app/google-services.json
 GoogleService-Info.plist
 *.jks
 *.keystore

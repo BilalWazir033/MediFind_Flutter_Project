@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/user_roles.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/services/api_service.dart';
 
@@ -16,9 +17,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final _email = TextEditingController();
   final _phone = TextEditingController();
   final _password = TextEditingController();
+  final _pharmacyName = TextEditingController();
   final _longitude = TextEditingController(text: '71.5249');
   final _latitude = TextEditingController(text: '34.0151');
   bool _busy = false;
+  String _role = UserRoles.user;
 
   @override
   void dispose() {
@@ -26,6 +29,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     _email.dispose();
     _phone.dispose();
     _password.dispose();
+    _pharmacyName.dispose();
     _longitude.dispose();
     _latitude.dispose();
     super.dispose();
@@ -38,6 +42,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         _email.text.trim().isEmpty ||
         _phone.text.trim().isEmpty ||
         _password.text.isEmpty ||
+        (_role == UserRoles.pharmacy && _pharmacyName.text.trim().isEmpty) ||
         longitude == null ||
         latitude == null ||
         longitude < -180 ||
@@ -56,6 +61,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
         phoneNumber: _phone.text.trim(),
         longitude: longitude,
         latitude: latitude,
+        role: _role,
+        pharmacyName: _pharmacyName.text.trim(),
       );
       if (!mounted) return;
       Navigator.pushNamed(context, AppRoutes.verifyOtp);
@@ -105,11 +112,59 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  'Create a user account to request nearby medicine availability.',
+                  'Create your profile and choose the account type that fits you.',
                   style: TextStyle(color: AppColors.textSecondary),
                 ),
                 const SizedBox(height: 24),
                 _field(_name, 'Full name', Icons.person_outline),
+                const SizedBox(height: 14),
+                DropdownButtonFormField<String>(
+                  initialValue: _role,
+                  decoration: const InputDecoration(
+                    labelText: 'Choose your role',
+                    prefixIcon: Icon(Icons.badge_outlined),
+                  ),
+                  items: const [
+                    DropdownMenuItem(
+                      value: UserRoles.user,
+                      child: Text('User'),
+                    ),
+                    DropdownMenuItem(
+                      value: UserRoles.pharmacy,
+                      child: Text('Pharmacy Owner'),
+                    ),
+                    DropdownMenuItem(
+                      value: UserRoles.admin,
+                      child: Text('Admin'),
+                    ),
+                  ],
+                  onChanged: (role) {
+                    if (role != null) setState(() => _role = role);
+                  },
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  switch (_role) {
+                    UserRoles.pharmacy =>
+                      'Pharmacy Owners manage medicine requests, pharmacy details, and user chats.',
+                    UserRoles.admin =>
+                      'Admins manage demo accounts, pharmacies, requests, and chat conversations.',
+                    _ =>
+                      'Users search for medicines, contact pharmacies, and follow their requests.',
+                  },
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+                if (_role == UserRoles.pharmacy) ...[
+                  const SizedBox(height: 14),
+                  _field(
+                    _pharmacyName,
+                    'Pharmacy name',
+                    Icons.local_pharmacy_outlined,
+                  ),
+                ],
                 const SizedBox(height: 14),
                 _field(
                   _email,

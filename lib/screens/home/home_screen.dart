@@ -1,8 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/user_roles.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/services/api_service.dart';
+import '../chat/chat_inbox_screen.dart';
+import '../pharmacy/pharmacy_directory_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -43,6 +46,14 @@ class HomeScreen extends StatelessWidget {
             Text(
               'Welcome, ${ApiService.instance.currentUser?['FullName'] ?? 'MediFind user'}',
               style: TextStyle(color: AppColors.textSecondary),
+            ),
+            const SizedBox(height: 3),
+            Text(
+              'Account type · ${UserRoles.label(ApiService.instance.currentUser?['Role']?.toString())}',
+              style: const TextStyle(
+                color: AppColors.primary,
+                fontWeight: FontWeight.w600,
+              ),
             ),
             const SizedBox(height: 4),
             const Text(
@@ -217,8 +228,12 @@ class HomeScreen extends StatelessWidget {
             label: 'Search',
           ),
           NavigationDestination(
-            icon: Icon(Icons.storefront_outlined),
+            icon: Icon(Icons.local_pharmacy_outlined),
             label: 'Pharmacy',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.forum_outlined),
+            label: 'Chats',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),
@@ -229,29 +244,52 @@ class HomeScreen extends StatelessWidget {
           if (index == 1) {
             Navigator.pushNamed(context, AppRoutes.medicineSearch);
           }
-          if (index == 2 &&
-              ApiService.instance.currentUser?['Role']
-                      ?.toString()
-                      .toLowerCase() ==
-                  'pharmacy') {
-            Navigator.pushNamed(context, AppRoutes.pharmacyDashboard);
-          } else if (index == 2) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text(
-                  'The pharmacy request dashboard is for pharmacy accounts.',
-                ),
+          if (index == 2) {
+            Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => const PharmacyDirectoryScreen(),
               ),
             );
-          } else if (index == 3) {
+          }
+          if (index == 3) {
+            Navigator.push(
+              context,
+              MaterialPageRoute<void>(builder: (_) => const ChatInboxScreen()),
+            );
+          }
+          if (index == 4) {
             final user =
                 ApiService.instance.currentUser ?? const <String, dynamic>{};
             showDialog<void>(
               context: context,
               builder: (dialogContext) => AlertDialog(
                 title: const Text('Your account'),
-                content: Text(
-                  '${user['FullName'] ?? 'MediFind user'}\n${user['Email'] ?? ''}\nRole: ${user['Role'] ?? 'User'}',
+                content: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${user['FullName'] ?? 'MediFind user'}\n${user['Email'] ?? ''}',
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      'Your role: ${UserRoles.label(user['Role']?.toString())}',
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 8),
+                    const Text('MediFind account types'),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      children: UserRoles.choices
+                          .map(
+                            (role) => Chip(label: Text(UserRoles.label(role))),
+                          )
+                          .toList(),
+                    ),
+                  ],
                 ),
                 actions: [
                   TextButton(

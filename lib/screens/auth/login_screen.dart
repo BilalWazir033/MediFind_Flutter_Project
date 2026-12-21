@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/user_roles.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/services/api_service.dart';
 
@@ -37,17 +38,18 @@ class _LoginScreenState extends State<LoginScreen> {
         password: _passwordController.text,
       );
       if (!mounted) return;
-      final role = user['Role']?.toString().toLowerCase();
-      if (role != 'user' && role != 'pharmacy') {
+      final role = UserRoles.normalize(user['Role']?.toString());
+      if (!UserRoles.choices.contains(role)) {
         await ApiService.instance.logout();
         throw const ApiException(
           'This Flutter semester app supports user and pharmacy accounts.',
         );
       }
-      final route = role == 'pharmacy'
-          ? AppRoutes.pharmacyDashboard
-          : AppRoutes.userDashboard;
-      Navigator.pushNamedAndRemoveUntil(context, route, (_) => false);
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        AppRoutes.dashboardForRole(role),
+        (_) => false,
+      );
     } on ApiException catch (error) {
       _message(error.message);
     } finally {
@@ -152,7 +154,9 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  'API server: ${ApiService.baseUrl}',
+                  ApiService.useApi
+                      ? 'Connected mode · ${ApiService.baseUrl}'
+                      : 'Demo sign-ins: user@medifind.demo, pharmacy@medifind.demo, admin@medifind.demo. Any non-empty password works.',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: AppColors.textSecondary,

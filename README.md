@@ -26,6 +26,16 @@ MediFind is a mobile medicine availability application adapted from the team's w
 - **Backend:** Node.js, Express, MongoDB/Mongoose, JWT, Socket.IO
 - **Existing web client:** React, Vite, Redux Toolkit
 
+## Firebase setup
+
+The Flutter app initializes Firebase Core with the existing `medifind-96228`
+project configuration. Android, iOS, macOS, web, and Windows app IDs are
+defined in `lib/firebase_options.dart`; Android also uses
+`android/app/google-services.json`. Firebase is initialized at startup and is
+ready for Firebase services to be added. Account creation and sign-in continue
+to use the existing Express API, not Firebase Authentication. Linux is not
+registered as a Firebase app in this project.
+
 The Flutter app does not implement the web project's subscription payments, real time chat, admin console, or pharmacy license file upload. Those features require additional mobile screens and API or file upload work. The current app covers the core user-to-pharmacy availability workflow.
 
 ## Configure the backend URL
