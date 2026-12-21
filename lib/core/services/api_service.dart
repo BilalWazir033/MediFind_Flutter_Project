@@ -7,7 +7,15 @@ import 'package:http/http.dart' as http;
 /// Set the server URL at build time, for example:
 /// flutter run --dart-define=MEDIFIND_API_BASE_URL=http://10.0.2.2:3000
 class ApiService {
-  ApiService._();
+  ApiService._({http.Client? client, String? apiUrl})
+    : _client = client ?? http.Client(),
+      _apiUrl = apiUrl ?? baseUrl;
+
+  /// Creates a client for testing API operations with a supplied HTTP client.
+  factory ApiService.forTesting({
+    required http.Client client,
+    required String apiUrl,
+  }) => ApiService._(client: client, apiUrl: apiUrl);
 
   static final ApiService instance = ApiService._();
 
@@ -16,7 +24,8 @@ class ApiService {
     defaultValue: 'http://10.0.2.2:3000',
   );
 
-  final http.Client _client = http.Client();
+  final http.Client _client;
+  final String _apiUrl;
   final Map<String, String> _cookies = {};
   Map<String, dynamic>? currentUser;
 
@@ -109,7 +118,7 @@ class ApiService {
     String path, {
     Map<String, dynamic>? body,
   }) async {
-    final uri = Uri.parse('$baseUrl$path');
+    final uri = Uri.parse('$_apiUrl$path');
     final headers = <String, String>{'Accept': 'application/json'};
     if (_cookies.isNotEmpty) {
       headers['Cookie'] = _cookies.entries
@@ -141,7 +150,7 @@ class ApiService {
     } on Exception catch (error) {
       if (error is ApiException) rethrow;
       throw ApiException(
-        'Could not reach MediFind server at $baseUrl. Check the server URL and connection.',
+        'Could not reach MediFind server at $_apiUrl. Check the server URL and connection.',
       );
     }
 
