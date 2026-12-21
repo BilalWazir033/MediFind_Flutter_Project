@@ -36,6 +36,8 @@ class _MedicineSearchScreenState extends State<MedicineSearchScreen> {
     }
     if (longitude == null ||
         latitude == null ||
+        !longitude.isFinite ||
+        !latitude.isFinite ||
         longitude < -180 ||
         longitude > 180 ||
         latitude < -90 ||
@@ -65,7 +67,7 @@ class _MedicineSearchScreenState extends State<MedicineSearchScreen> {
             : 'Request submitted. ${results.length} nearby pharmacy result(s).',
       );
     } on ApiException catch (error) {
-      _message(error.message);
+      if (mounted) _message(error.message);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
