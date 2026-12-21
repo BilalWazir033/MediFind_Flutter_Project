@@ -374,3 +374,4 @@ class _PopularMedicineCard extends StatelessWidget {
     ),
   );
 }
+

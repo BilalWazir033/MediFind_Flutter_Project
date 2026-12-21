@@ -104,3 +104,4 @@ class ChatInboxScreen extends StatelessWidget {
     );
   }
 }
+

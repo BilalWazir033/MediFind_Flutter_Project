@@ -320,3 +320,4 @@ class _PharmacyCard extends StatelessWidget {
     );
   }
 }
+

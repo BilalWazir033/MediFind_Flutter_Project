@@ -24,3 +24,4 @@ class AppRoutes {
 
   static const String apiPractice = '/api-practice';
 }
+

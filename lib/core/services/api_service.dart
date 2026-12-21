@@ -127,9 +127,8 @@ class ApiService {
                 'PharmacyName': 'City Care Pharmacy',
               'Active': true,
             };
-      if (saved.isEmpty) {
+      if (saved.isEmpty)
         _demoAccounts.add(Map<String, dynamic>.from(currentUser!));
-      }
       return currentUser!;
     }
     final response = await _send(
@@ -522,3 +521,4 @@ class ApiException implements Exception {
   @override
   String toString() => message;
 }
+

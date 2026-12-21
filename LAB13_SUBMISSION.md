@@ -56,3 +56,4 @@ emulator.
 
 Capture the screenshots or recording from the app running on your own emulator
 or phone; no screenshots are included in this source package yet.
+
