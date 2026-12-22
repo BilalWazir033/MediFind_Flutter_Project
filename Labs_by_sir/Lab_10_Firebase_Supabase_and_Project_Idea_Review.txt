@@ -1,0 +1,142 @@
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+Mobile Application Development Lab 
+Lab Task 10: Firebase Connection and Semester Project Planning 
+Course 
+Code 
+Semester 
+Instructor 
+CS-314 
+5th Semester 
+Moeen Ahmad 
+Week 
+Duration 
+10 
+2.5 Hours 
+Email 
+Lab Type 
+Theory + Practical 
+Primary 
+Tools 
+moeenahmad@uetpeshawar.edu.pk 
+Flutter, Firebase, Android Studio or VS Code 
+Computer Requirement: Every student must have access to a laptop/computer during the lab. 
+Students should bring their own laptop. If a personal laptop is not available, the student must 
+use an available lab computer for all hands-on activities. 
+1. Lab Learning Objectives 
+•  Form a project group and obtain approval for one realistic mobile-app idea. 
+•  Prepare a short project document containing the problem, users, screens, features and 
+team roles. 
+•  Explain the difference between a traditional backend and Backend-as-a-Service, and 
+identify Firebase as a BaaS platform. 
+•  Create a Firebase project and connect it with a Flutter project. 
+•  Confirm the next project milestone for Week 11. 
+2. Theory / Concepts to Cover 
+2.1 Keep the Project Small 
+Choose one clear problem and one clear type of user. The first version should contain only the 
+screens and features needed for the main user flow. Advanced features can be added later 
+if the core app is working. 
+Mobile Application Development Lab | Lab Task 10 | Moeen Ahmad | Page 1 
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+2.2 Project Groups and Responsibilities 
+Create groups of 2-3 students. Record every member's name and a starting responsibility, but 
+make sure every member understands the complete app. The group should agree on one 
+shared project scope before development begins. 
+2.3 Backend and Backend-as-a-Service 
+A traditional backend requires the team to build and manage the server, API, database, 
+security and deployment. Backend-as-a-Service provides ready-to-use cloud services. 
+Firebase is a BaaS platform from Google that offers Authentication, cloud databases and 
+file storage. In Week 10, students only connect it with Flutter. 
+2.4 What Does Firebase Connection Mean? 
+The Firebase Console contains the cloud project. The FlutterFire CLI registers the selected 
+Flutter platforms and generates firebase_options.dart. Firebase.initializeApp() uses that 
+generated configuration when the app starts. 
+2.5 Project Planning Document 
+The project document should contain the app name, group members, problem statement, 
+target users, 3-5 screens, three core features, simple data requirements and a 
+week-by-week plan. Keep it short and specific. 
+3. Practical Work 
+The main work for this lab is project approval and Firebase connection. No database or 
+authentication feature is required yet. 
+3.1 Part A: Form the Group and Approve the Idea 
+Step 1. Create the group 
+Create a group of 2-3 students and write the full names and registration numbers of all 
+members. 
+Step 2. Present one project idea 
+Explain the problem, target users, main screens and three essential features. Simplify the idea 
+after instructor feedback. 
+Mobile Application Development Lab | Lab Task 10 | Moeen Ahmad | Page 2 
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+Step 3. Record the approved scope 
+Write the final app name, approved features and any features that were moved to the 
+optional list. 
+3.2 Part B: Create the Firebase Project 
+Step 1. Open Firebase Console 
+Sign in at console.firebase.google.com and create a development Firebase project for the 
+group. 
+Step 2. Check the project 
+Confirm the project name and Project ID. Do not place private credentials or administrator 
+keys in the Flutter source code. 
+3.3 Part C: Connect Firebase with Flutter 
+Step 1. Install the command-line tools 
+Install the Firebase CLI, run firebase login, and activate the FlutterFire CLI with dart pub global 
+activate flutterfire_cli. 
+Step 2. Add Firebase Core 
+From the Flutter project directory, run flutter pub add firebase_core. 
+Step 3. Configure the project 
+Run flutterfire configure, select the correct Firebase project, and choose the required 
+platforms. Confirm that lib/firebase_options.dart is generated. 
+Step 4. Initialize and run 
+Initialize Firebase in async main() before runApp(), then run the Flutter app. A successful start 
+without a Firebase initialization error confirms the basic connection. 
+3.4 Part D: Prepare the Project Document 
+Step 1. Complete the one-page brief 
+Add the approved idea, team details, screen list, core features, data needs and Week 11 action. 
+Step 2. Submit evidence 
+Include a screenshot of the Firebase project and a screenshot of the connected Flutter app, or 
+clearly document the setup blocker. 
+Mobile Application Development Lab | Lab Task 10 | Moeen Ahmad | Page 3 
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+Week 10 is complete when the project idea is approved, the group is recorded, and Firebase 
+is connected or the exact setup blocker is documented. 
+4. Student Activity / Independent Task 
+1.  Finalize the approved project idea with your group. 
+2.  Complete the one-page project planning document. 
+3.  Repeat the Firebase connection steps if setup was not completed during the lab. 
+4.  Prepare the first design ideas for Week 11. 
+5. Lab Deliverables / Submission 
+Submission package: Submit one Week 10 project setup package containing all items below. 
+•  One-page project planning document in PDF format. 
+•  Group member names, registration numbers and initial responsibilities. 
+•  Screenshot of the Firebase project and Flutter connection, or a clear blocker report. 
+•  Short list of the screens and three core project features. 
+6. Expected Outcomes 
+•  Each group has an approved and achievable semester-project idea. 
+•  Students can compare a traditional backend with Backend-as-a-Service and explain 
+Firebase's role in a Flutter app. 
+•  Students can connect a Flutter project with Firebase using FlutterFire CLI. 
+7. Quick Review / Viva Questions 
+1.  What problem does your project solve? 
+2.  Who are the target users? 
+3.  What is the difference between a traditional backend and Backend-as-a-Service? 
+4.  What does flutterfire configure create? 
+5.  Why is Firebase initialized before runApp()? 
+6.  What will your group complete in Week 11? 
+Mobile Application Development Lab | Lab Task 10 | Moeen Ahmad | Page 4 
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+8. Common Issues and Troubleshooting 
+•  Project idea is too large: keep one main flow and move extra features to an optional list. 
+•  flutterfire command is not found: confirm FlutterFire CLI installation and the system PATH. 
+•  No Firebase project appears: run firebase login with the correct Google account. 
+•  firebase_options.dart is missing: run flutterfire configure from the Flutter project directory. 
+9. References and Official Documentation 
+Use current official documentation because setup steps and platform requirements may 
+change. 
+•  Firebase setup for Flutter: https://firebase.google.com/docs/flutter/setup 
+•  Firebase CLI setup: https://firebase.google.com/docs/cli 
+•  FlutterFire CLI: https://firebase.flutter.dev/docs/cli/ 
+Mobile Application Development Lab | Lab Task 10 | Moeen Ahmad | Page 5 

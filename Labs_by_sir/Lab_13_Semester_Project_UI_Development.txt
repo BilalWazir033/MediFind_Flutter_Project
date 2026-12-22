@@ -1,0 +1,110 @@
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+Mobile Application Development Lab 
+Lab Task 13: Semester Project UI Development Part II 
+Course 
+Code 
+Semester 
+Instructor 
+CS-314 
+5th Semester 
+Moeen Ahmad 
+Week 
+Duration 
+13 
+2.5 Hours 
+Email 
+Lab Type 
+Guided Project 
+Practical 
+Primary 
+Tools 
+moeenahmad@uetpeshawar.edu.pk 
+Flutter, Approved Figma or HTML Design 
+Computer Requirement: Every student must have access to a laptop/computer during the lab. 
+Students should bring their own laptop. If a personal laptop is not available, the student must 
+use an available lab computer for all hands-on activities. 
+1. Lab Learning Objectives 
+•  Complete the remaining required project screens. 
+•  Connect the full UI flow with clear navigation. 
+•  Add project forms and simple input validation. 
+•  Improve consistency, scrolling and screen feedback. 
+•  Prepare the completed UI for backend integration. 
+2. Theory / Concepts to Cover 
+2.1 Complete the User Flow 
+A screen is useful only when the user can reach it and continue the main task. Review the full 
+flow from the opening screen to the final UI result. 
+2.2 Forms and Validation 
+Required fields should reject empty input and show a short helpful message. Keep validation 
+rules simple and appropriate for the approved project. 
+Mobile Application Development Lab | Lab Task 13 | Moeen Ahmad | Page 1 
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+2.3 Lists, Empty States and Feedback 
+A list should display sample items clearly. If no items exist, show an understandable empty
+state message. Buttons should give visible feedback when an action is completed. 
+2.4 UI Ready for Data 
+By the end of Week 13, the project UI should be complete enough that Week 14 can replace 
+sample values with Firebase or API(backend) data. 
+3. Practical Work 
+3.1 Part A: Complete the Screens 
+Step 1. Review Week 12 progress 
+Open the current project and compare every completed screen with the approved design. 
+Step 2. Build the remaining screens 
+Complete the screens required by the core user flow. Leave optional screens until the required 
+flow is stable. 
+3.2 Part B: Complete Navigation 
+Step 1. Connect the main actions 
+Make the important buttons, cards or list items open the correct screens. 
+Step 2. Check return paths 
+Test system back, app-bar back and logout navigation where applicable. 
+3.3 Part C: Add Forms and Validation 
+Step 1. Build the required forms 
+Add only the fields required by the project design. 
+Step 2. Validate important input 
+Reject empty required fields and show a clear message near the form or with a SnackBar. 
+Step 3. Show a sample result 
+For now, update local state or sample data so the user can see the result of the UI action. 
+3.4 Part D: UI Completion Check 
+Step 1. Run the complete UI flow 
+Start from the first screen and complete the main flow without using backend data. 
+Mobile Application Development Lab | Lab Task 13 | Moeen Ahmad | Page 2 
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+Step 2. Prepare backend requirements 
+List which screens need authentication, GET/POST requests, Firebase reads or Firebase writes 
+in Week 14. 
+Do not begin large new features. Week 13 should end with a complete and understandable 
+project UI. 
+4. Student Activity / Independent Task 
+1.  Finish any required UI screen not completed during the lab. 
+2.  Test the full navigation flow and required form validation. 
+3.  Prepare a short backend-requirements list for Week 14. 
+5. Lab Deliverables / Submission 
+Submission package: Submit one Week 13 completed UI package containing all items below. 
+•  Updated Flutter source code containing the complete required UI. 
+•  Screenshots or a short recording of the full UI flow. 
+•  Evidence of one working form validation case. 
+•  Backend-requirements list for Week 14. 
+6. Expected Outcomes 
+•  The approved project UI is complete and navigable. 
+•  Required forms validate basic input. 
+•  The team knows exactly which backend operations are needed next. 
+7. Quick Review / Viva Questions 
+1.  What is the main user flow in your project? 
+2.  How do you validate a required field? 
+3.  What should an empty list display? 
+4.  Which screen will first use real backend data? 
+8. Common Issues and Troubleshooting 
+•  Navigation reaches a dead end: add a clear return or next action. 
+•  Form submits empty data: validate before updating state or sending a request. 
+Mobile Application Development Lab | Lab Task 13 | Moeen Ahmad | Page 3 
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+•  Screens use different styles: reuse the approved colors, spacing and components. 
+•  UI work is unfinished: prioritize the main user flow and remove optional screens. 
+9. References and Official Documentation 
+•  Flutter forms and validation: https://docs.flutter.dev/cookbook/forms/validation 
+•  Flutter navigation: https://docs.flutter.dev/ui/navigation 
+•  Flutter lists: https://docs.flutter.dev/cookbook/lists/basic-list 
+Mobile Application Development Lab | Lab Task 13 | Moeen Ahmad | Page 4 

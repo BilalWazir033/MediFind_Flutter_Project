@@ -1,0 +1,136 @@
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+Mobile Application Development Lab 
+Lab Task 11: Firebase Authentication, API Practice and Project Design 
+Course 
+Code 
+Semester 
+Instructor 
+CS-314 
+5th Semester 
+Moeen Ahmad 
+Week 
+Duration 
+11 
+2.5 Hours 
+Email 
+Lab Type 
+Theory + Practical 
+Primary 
+Tools 
+moeenahmad@uetpeshawar.edu.pk 
+Flutter, Firebase Auth, HTTP, Figma or HTML 
+Computer Requirement: Every student must have access to a laptop/computer during the lab. 
+Students should bring their own laptop. If a personal laptop is not available, the student must 
+use an available lab computer for all hands-on activities. 
+1. Lab Learning Objectives 
+•  Explain email/password authentication and a signed-in user session. 
+•  Review a simple Firebase email/password sign-in example. 
+•  Practice one GET request and one POST request. 
+•  Create and submit a clear mobile-app design before UI development. 
+•  Decide whether Firebase authentication is required by the semester project. 
+2. Theory / Concepts to Cover 
+2.1 Authentication in Simple Words 
+Authentication checks who the user is. With Firebase email/password authentication, the app 
+sends the entered email and password to Firebase Auth. The password must never be 
+printed, stored in Firestore or committed to the repository. 
+Mobile Application Development Lab | Lab Task 11 | Moeen Ahmad | Page 1 
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+2.2 A Simple Sign-In Flow 
+A sign-in screen needs an email field, password field, Sign In button, loading state and 
+understandable error message. After a successful sign-in, the app can show the signed-in 
+screen. Use test accounts only. 
+2.3 GET and POST Requests 
+A GET request reads data from a server. A POST request sends new data to a server. Both 
+requests are asynchronous, can fail, and should show loading, success and error feedback. 
+JSONPlaceholder may be used for safe classroom practice. 
+2.4 Design Before Development 
+A design shows what each screen contains and how the user moves through the app. Create 
+3-5 important mobile screens with consistent colors, typography, spacing, buttons and 
+navigation. The design may be submitted as a Figma link or a working HTML file. 
+2.5 Firebase Is Project-Dependent 
+The class will review Firebase Auth, but a project should include authentication only when 
+users genuinely need accounts. The approved design submission is required for every 
+group. 
+3. Practical Work 
+3.1 Part A: Review the Project Flow 
+Step 1. Confirm the important screens 
+List the 3-5 screens required for the main user journey. Remove screens that do not support 
+the approved idea. 
+Step 2. Draw the navigation flow 
+Show which screen opens first and where the main buttons take the user. 
+3.2 Part B: Review Simple Email Sign-In 
+Step 1. Enable Email/Password 
+If Firebase Auth is being practiced, enable Email/Password in Firebase Console and add 
+firebase_auth to the configured Flutter project. 
+Mobile Application Development Lab | Lab Task 11 | Moeen Ahmad | Page 2 
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+Step 2. Build or review the form 
+Use one email field, one obscured password field and one Sign In button. Validate empty input 
+before sending the request. 
+Step 3. Call Firebase Auth 
+Use signInWithEmailAndPassword() inside try/catch and show a short success or error 
+message. Never log the password. 
+3.3 Part C: Practice GET and POST 
+Step 1. Send a GET request 
+Use http.get() with a sample JSONPlaceholder endpoint and display one returned value. 
+Step 2. Send a POST request 
+Use http.post(), JSON headers and jsonEncode() to send a small sample object. Display the 
+returned item ID or status. 
+Step 3. Handle failure 
+Use try/catch and show an understandable message if the request fails. Do not place a 
+request directly inside build(). 
+3.4 Part D: Create and Submit the App Design 
+Step 1. Design the core screens 
+Create an original Figma design or HTML design for the approved project. Use mobile-sized 
+screens and consistent reusable components. 
+Step 2. Review with the group 
+Check text readability, spacing, navigation, form fields and the main action on each screen. 
+Step 3. Submit the design 
+Submit the Figma link or HTML file with the group details. This design is the required starting 
+point for Weeks 12 and 13. 
+Authentication practice is intentionally small. Do not add registration, profile storage or file 
+uploads unless the approved project needs them. 
+4. Student Activity / Independent Task 
+1.  Complete any unfinished GET and POST practice. 
+2.  Finalize the original Figma or HTML project design. 
+Mobile Application Development Lab | Lab Task 11 | Moeen Ahmad | Page 3 
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+3.  Mark Firebase authentication as Required or Not Required for the project and explain why. 
+4.  Prepare the Flutter project structure for Week 12 UI development. 
+5. Lab Deliverables / Submission 
+Submission package: Submit one Week 11 design package. The Figma link or HTML file is 
+required; the technical evidence below supports the same package. 
+•  Required: Figma link or HTML file containing the approved project screens. 
+•  Screenshot or short evidence of GET and POST request results. 
+•  Screenshot of simple email/password sign-in practice when completed. 
+•  One short note stating whether the project needs authentication. 
+6. Expected Outcomes 
+•  Students understand the purpose of a simple email/password sign-in flow. 
+•  Students can distinguish GET and POST requests. 
+•  Every group has an approved visual design ready for Flutter UI development. 
+7. Quick Review / Viva Questions 
+1.  What is authentication? 
+2.  Why should a password never be printed or stored in the database? 
+3.  What is the difference between GET and POST? 
+4.  Why should an API request use try/catch? 
+5.  Why do we design the screens before writing the UI code? 
+8. Common Issues and Troubleshooting 
+•  Sign-in method is disabled: enable Email/Password in Firebase Console. 
+•  Firebase Auth import fails: add firebase_auth and rerun flutterfire configure. 
+•  API request fails: check Internet permission, endpoint and network connection. 
+•  Design contains too many screens: keep only the approved core flow. 
+9. References and Official Documentation 
+•  Firebase Authentication for Flutter: https://firebase.google.com/docs/auth/flutter/start 
+Mobile Application Development Lab | Lab Task 11 | Moeen Ahmad | Page 4 
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+•  Firebase password authentication: https://firebase.google.com/docs/auth/flutter/
+password-auth 
+•  Flutter fetch data guide: https://docs.flutter.dev/cookbook/networking/fetch-data 
+•  Flutter send data guide: https://docs.flutter.dev/cookbook/networking/send-data 
+•  Figma: https://www.figma.com/ 
+Mobile Application Development Lab | Lab Task 11 | Moeen Ahmad | Page 5 

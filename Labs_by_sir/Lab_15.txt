@@ -1,0 +1,11 @@
+Dear Students, as discussed during our previous lab class, Lab 15 will be dedicated to the final demonstration of your semester projects. Each group must showcase the mobile application they have developed, explain the problem it solves, demonstrate its main features, and briefly discuss how they implemented the project.
+
+Important: You do not need to prepare any presentation or slides. Instead, each group must  and present that video using the . All group members must attend, participate, and be prepared to explain their individual contributions. Please make all necessary arrangements in advance. No excuses will be accepted for being unprepared.
+
+Post-Mid Lab Assessment (20 Marks) Breakdown:
+11 Marks: Lab Tasks 08–15 assessment.
+5 Marks: Workshop attendance and participation (already conducted).
+4 Marks: Lab 15 semester project demonstration and presentation.
+Regarding Lab Tasks 10–14: Students who received 0 marks in their lab evaluations were marked accordingly because they were absent during the respective lab sessions. If anyone has concerns, confusion, or questions about their marks, they may discuss them with me during the upcoming lab class.
+
+Please take this final lab session seriously, coordinate properly with your group members, and ensure your project demonstration is ready before coming to class.

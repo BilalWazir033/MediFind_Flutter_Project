@@ -1,0 +1,115 @@
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+Mobile Application Development Lab 
+Lab Task 12: Semester Project UI Development Part I 
+Course 
+Code 
+Semester 
+Instructor 
+CS-314 
+5th Semester 
+Moeen Ahmad 
+Week 
+Duration 
+12 
+2.5 Hours 
+Email 
+Lab Type 
+Guided Project 
+Practical 
+Primary 
+Tools 
+moeenahmad@uetpeshawar.edu.pk 
+Flutter, Approved Figma or HTML Design 
+Computer Requirement: Every student must have access to a laptop/computer during the lab. 
+Students should bring their own laptop. If a personal laptop is not available, the student must 
+use an available lab computer for all hands-on activities. 
+1. Lab Learning Objectives 
+•  Translate the approved design into Flutter widgets. 
+•  Set up consistent colors, text styles and reusable UI components. 
+•  Build the first important project screens with sample data. 
+•  Connect the first screens with simple navigation. 
+•  Show clear team progress at the end of the lab. 
+2. Theory / Concepts to Cover 
+2.1 Design to Flutter 
+Use the approved Figma or HTML design as the visual reference. Break each screen into 
+simple widgets such as Scaffold, AppBar, Text, Image, Card, Row, Column, ListView and 
+buttons. 
+Mobile Application Development Lab | Lab Task 12 | Moeen Ahmad | Page 1 
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+2.2 Consistency 
+Use the same colors, spacing, border radius, button style and text hierarchy across the app. 
+Define common values once when it makes the code easier to understand. 
+2.3 Reusable Widgets 
+When the same card, button or input layout appears on several screens, create a small 
+reusable widget. Keep the widget name and parameters clear. 
+2.4 Sample Data First 
+Use simple local sample data while building the UI. Backend integration starts in Week 14, so 
+do not block screen development on Firebase or API work. 
+3. Practical Work 
+3.1 Part A: Prepare the Project 
+Step 1. Open the approved design 
+Keep the Figma or HTML design visible and confirm the screens assigned for this lab. 
+Step 2. Organize the Flutter files 
+Create clear folders or files for screens and reusable widgets. Avoid adding unnecessary 
+architecture. 
+3.2 Part B: Build the First Screens 
+Step 1. Build the opening screen 
+Create the welcome, login or home screen according to the approved project flow. 
+Step 2. Build one more core screen 
+Create the next important screen and fill it with safe sample text or sample list items. 
+Step 3. Match the design 
+Check colors, spacing, alignment, scrolling and button sizes. Keep text readable on the 
+selected device. 
+3.3 Part C: Add Basic Navigation 
+Step 1. Open the next screen 
+Use Navigator and MaterialPageRoute, or the approved navigation approach, to open the 
+second screen. 
+Mobile Application Development Lab | Lab Task 12 | Moeen Ahmad | Page 2 
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+Step 2. Test back navigation 
+Confirm that the user can return without a crash or dead end. 
+3.4 Part D: Project Checkpoint 
+Step 1. Run on a device or emulator 
+Demonstrate the completed screens and navigation to the instructor. 
+Step 2. Record remaining UI work 
+List the screens and components that will be completed in Week 13 and assign them to group 
+members. 
+Week 12 focuses on UI only. Use sample data and keep backend code out of unfinished 
+screens. 
+4. Student Activity / Independent Task 
+1.  Complete any unfinished screen assigned during the lab. 
+2.  Fix visible overflow, spacing or navigation issues. 
+3.  Prepare the remaining screen list for Week 13. 
+5. Lab Deliverables / Submission 
+Submission package: Submit one Week 12 UI checkpoint package containing all items below. 
+•  Flutter source code for the UI completed in Week 12. 
+•  Screenshots of at least two implemented project screens. 
+•  Short progress note showing each member's contribution. 
+•  List of remaining UI screens for Week 13. 
+6. Expected Outcomes 
+•  Students can convert a design into Flutter widgets. 
+•  The project has at least two consistent, navigable screens. 
+•  The team has a clear plan for completing the UI. 
+7. Quick Review / Viva Questions 
+1.  Which widgets build your opening screen? 
+2.  Why did you create a reusable widget? 
+Mobile Application Development Lab | Lab Task 12 | Moeen Ahmad | Page 3 
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+3.  How does Navigator open the next screen? 
+4.  Why are you using sample data this week? 
+8. Common Issues and Troubleshooting 
+•  Screen overflows: use scrolling and flexible layout widgets where needed. 
+•  UI does not match the design: compare spacing, colors and component sizes one section at 
+a time. 
+•  Back button does not work: confirm the screen was opened with Navigator.push(). 
+•  Group work overlaps: assign screens clearly and review shared styles together. 
+9. References and Official Documentation 
+•  Flutter layout guide: https://docs.flutter.dev/ui/layout 
+•  Flutter widget catalog: https://docs.flutter.dev/ui/widgets 
+•  Flutter navigation cookbook: https://docs.flutter.dev/cookbook/navigation/navigation
+basics 
+Mobile Application Development Lab | Lab Task 12 | Moeen Ahmad | Page 4 

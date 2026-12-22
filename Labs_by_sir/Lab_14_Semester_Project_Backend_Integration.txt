@@ -1,0 +1,117 @@
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+Mobile Application Development Lab 
+Lab Task 14: Semester Project Backend Integration 
+Course 
+Code 
+Semester 
+Instructor 
+CS-314 
+5th Semester 
+Moeen Ahmad 
+Week 
+Duration 
+14 
+2.5 Hours 
+Email 
+Lab Type 
+Guided Project 
+Practical 
+Primary 
+Tools 
+moeenahmad@uetpeshawar.edu.pk 
+Flutter, Firebase or REST API, Device or Emulator 
+Computer Requirement: Every student must have access to a laptop/computer during the lab. 
+Students should bring their own laptop. If a personal laptop is not available, the student must 
+use an available lab computer for all hands-on activities. 
+1. Lab Learning Objectives 
+•  Connect the completed project UI with the required backend or API. 
+•  Replace sample data in one main flow with real data. 
+•  Show loading, success and error feedback. 
+•  Keep Firebase and API code simple and separated from build(). 
+•  Test one complete backend operation on a device or emulator. 
+2. Theory / Concepts to Cover 
+2.1 Connect Only What the Project Needs 
+Use the backend-requirements list from Week 13. A project may need Firebase Auth, Firestore, 
+a REST API or a combination approved by the instructor. Do not add services that the app 
+does not use. 
+Mobile Application Development Lab | Lab Task 14 | Moeen Ahmad | Page 1 
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+2.2 Keep Backend Calls Clear 
+Place a small read, write or sign-in operation in a clearly named method or service file. Do not 
+send requests directly from build(), because build() may run many times. 
+2.3 Loading, Success and Error States 
+The user should know when data is loading, when an operation succeeds and when it fails. 
+Use a progress indicator and a short readable message. 
+2.4 Protect Credentials and Data 
+Never place passwords, administrator keys or service-account files in Flutter source code. Use 
+Firebase security rules or the API's approved authorization method for protected data. 
+3. Practical Work 
+3.1 Part A: Confirm the Connection 
+Step 1. Check project configuration 
+Run the app and confirm that Firebase or the selected API configuration is available without 
+startup errors. 
+Step 2. Select one main operation 
+Choose one important read, write or sign-in operation to complete during this lab. 
+3.2 Part B: Connect Real Data 
+Step 1. Write the small backend method 
+Use the appropriate Firebase SDK method or http request. Keep the method name and 
+returned data easy to understand. 
+Step 2. Call it from the UI action 
+Call the method from initState() or a button action, depending on the feature. Update the 
+screen after the result arrives. 
+Step 3. Display the result 
+Replace the matching sample value or list with real backend data. 
+3.3 Part C: Handle States 
+Step 1. Add loading feedback 
+Show a progress indicator and temporarily disable repeated submissions when needed. 
+Mobile Application Development Lab | Lab Task 14 | Moeen Ahmad | Page 2 
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+Step 2. Add error feedback 
+Use try/catch and show a short message when the network, authentication or backend 
+operation fails. 
+3.4 Part D: Test and Plan Week 15 
+Step 1. Test the complete operation 
+Run the feature on a device or emulator and test one successful case and one expected 
+failure. 
+Step 2. Record remaining backend work 
+List the operations, screens or errors that must be completed in Week 15. 
+One reliable backend flow is better than several unfinished integrations. Complete the main 
+project action first. 
+4. Student Activity / Independent Task 
+1.  Complete the assigned backend operation if it was unfinished in the lab. 
+2.  Test loading and error feedback. 
+3.  Prepare the final backend and demo checklist for Week 15. 
+5. Lab Deliverables / Submission 
+Submission package: Submit one Week 14 backend checkpoint package containing all items 
+below. 
+•  Updated project source code with at least one real backend operation. 
+•  Screenshot or recording showing successful data/authentication flow. 
+•  Evidence of one handled loading or error state. 
+•  Final list of incomplete backend tasks for Week 15. 
+6. Expected Outcomes 
+•  The project UI displays or sends real data for one core action. 
+•  Students can explain where the backend call is made. 
+•  The team has a clear final integration plan. 
+Mobile Application Development Lab | Lab Task 14 | Moeen Ahmad | Page 3 
+Department of Computer Science 
+University of Engineering & Technology Peshawar 
+7. Quick Review / Viva Questions 
+1.  Which backend service or API does your project use? 
+2.  Where is the backend request written? 
+3.  Why should a request not be placed inside build()? 
+4.  How does the app show loading and errors? 
+5.  What backend work remains for Week 15? 
+8. Common Issues and Troubleshooting 
+•  Firebase does not initialize: verify firebase_options.dart and Firebase.initializeApp(). 
+•  Permission denied: check authentication and the specific Firebase security rule. 
+•  API request fails: check Internet permission, URL, status code and JSON format. 
+•  UI updates after leaving the screen: check mounted before calling setState after await. 
+9. References and Official Documentation 
+•  Firebase for Flutter: https://firebase.google.com/docs/flutter/setup 
+•  Firebase Authentication: https://firebase.google.com/docs/auth/flutter/start 
+•  Cloud Firestore for Flutter: https://firebase.google.com/docs/firestore/quickstart 
+•  Flutter networking: https://docs.flutter.dev/data-and-backend/networking 
+Mobile Application Development Lab | Lab Task 14 | Moeen Ahmad | Page 4 
