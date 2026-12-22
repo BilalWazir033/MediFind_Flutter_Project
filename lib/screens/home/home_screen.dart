@@ -146,40 +146,47 @@ class HomeScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Text(
-                  'Browse categories',
+                  'Quick access',
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 TextButton(
                   onPressed: () =>
                       Navigator.pushNamed(context, AppRoutes.medicineSearch),
-                  child: const Text('See all'),
+                  child: const Text('Search'),
                 ),
               ],
             ),
             const SizedBox(height: 8),
-            const Row(
+            Row(
               children: [
                 Expanded(
                   child: _CategoryTile(
                     icon: Icons.medication_outlined,
                     label: 'Medicines',
-                    tint: Color(0xFFE8F5EE),
+                    tint: const Color(0xFFE8F5EE),
+                    onTap: () => Navigator.pushNamed(context, AppRoutes.medicineSearch),
                   ),
                 ),
-                SizedBox(width: 12),
+                const SizedBox(width: 12),
                 Expanded(
                   child: _CategoryTile(
-                    icon: Icons.healing_outlined,
-                    label: 'First aid',
-                    tint: Color(0xFFFFF1E8),
+                    icon: Icons.local_pharmacy_outlined,
+                    label: 'Pharmacies',
+                    tint: const Color(0xFFFFF1E8),
+                    onTap: () => Navigator.push(context, MaterialPageRoute<void>(
+                      builder: (_) => const PharmacyDirectoryScreen(),
+                    )),
                   ),
                 ),
-                SizedBox(width: 12),
+                const SizedBox(width: 12),
                 Expanded(
                   child: _CategoryTile(
-                    icon: Icons.favorite_border_rounded,
-                    label: 'Wellness',
-                    tint: Color(0xFFEAF0FF),
+                    icon: Icons.forum_outlined,
+                    label: 'Chats',
+                    tint: const Color(0xFFEAF0FF),
+                    onTap: () => Navigator.push(context, MaterialPageRoute<void>(
+                      builder: (_) => const ChatInboxScreen(),
+                    )),
                   ),
                 ),
               ],
@@ -311,13 +318,18 @@ class _CategoryTile extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.tint,
+    required this.onTap,
   });
   final IconData icon;
   final String label;
   final Color tint;
+  final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
+    borderRadius: BorderRadius.circular(16),
+    child: Container(
     padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 6),
     decoration: BoxDecoration(
       color: AppColors.white,
@@ -336,6 +348,7 @@ class _CategoryTile extends StatelessWidget {
           style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
         ),
       ],
+    ),
     ),
   );
 }
