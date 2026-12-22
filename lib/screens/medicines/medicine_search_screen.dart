@@ -284,35 +284,54 @@ class _PharmacyCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         side: const BorderSide(color: AppColors.border),
       ),
-      child: ListTile(
-        leading: const CircleAvatar(
-          backgroundColor: AppColors.background,
-          child: Icon(Icons.local_pharmacy_outlined, color: AppColors.primary),
-        ),
-        title: Text(name, style: const TextStyle(fontWeight: FontWeight.w700)),
-        subtitle: Text(
-          '${pharmacy['phone'] ?? 'Contact pharmacy for details'}\n$coordinateText',
-        ),
-        isThreeLine: true,
-        trailing: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Chip(label: Text('Online')),
-            TextButton.icon(
-              onPressed: () {
-                final id = ApiService.instance.startDemoConversation(
-                  pharmacyName: name,
-                  medicine: medicine,
-                );
-                Navigator.push(
-                  context,
-                  MaterialPageRoute<void>(
-                    builder: (_) => ChatScreen(conversationId: id),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const CircleAvatar(
+                  backgroundColor: AppColors.background,
+                  child: Icon(Icons.local_pharmacy_outlined, color: AppColors.primary),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(name, style: const TextStyle(fontWeight: FontWeight.w700)),
+                      const SizedBox(height: 4),
+                      Text('${pharmacy['phone'] ?? 'Contact pharmacy for details'}\n$coordinateText'),
+                    ],
                   ),
-                );
-              },
-              icon: const Icon(Icons.chat_bubble_outline, size: 16),
-              label: const Text('Chat'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                const Chip(label: Text('Online')),
+                TextButton.icon(
+                  onPressed: () {
+                    final id = ApiService.instance.startDemoConversation(
+                      pharmacyName: name,
+                      medicine: medicine,
+                    );
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (_) => ChatScreen(conversationId: id),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.chat_bubble_outline, size: 16),
+                  label: const Text('Chat'),
+                ),
+              ],
             ),
           ],
         ),
